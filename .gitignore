@@ -1,0 +1,41 @@
+# ================================================
+# Root .gitignore — MilCom Secure Communication
+# ================================================
+
+# ---- Environment / Secrets (NEVER commit these) ----
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# ---- Backend ----
+backend/target/
+backend/.mvn/
+backend/uploads/
+backend/*.log
+backend/src/main/resources/application-local.properties
+
+# ---- Frontend ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/build/
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Logs ----
+*.log
+logs/

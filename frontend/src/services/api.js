@@ -1,13 +1,16 @@
 import axios from 'axios'
 
+// Read from .env.local (gitignored) — falls back to localhost in dev
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
 /**
  * Axios instance pre-configured with:
- * - Base URL pointing to the Spring Boot backend
+ * - Base URL from environment variable (never hardcoded)
  * - Automatic JWT Authorization header injection
  * - 401 redirect to login on token expiry
  */
 const api = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: BASE_URL,
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',

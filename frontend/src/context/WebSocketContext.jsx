@@ -20,10 +20,12 @@ export function WebSocketProvider({ children }) {
   useEffect(() => {
     if (!isAuthenticated || !user?.token) return
 
+    // Read WebSocket URL from .env.local (gitignored)
+    const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8080/ws-native'
+
     const stompClient = new Client({
       // Native WebSocket URL — no SockJS needed.
-      // Backend exposes /ws-native for direct WS connections.
-      brokerURL: `ws://localhost:8080/ws-native`,
+      brokerURL: wsUrl,
       connectHeaders: {
         Authorization: `Bearer ${user.token}`,
       },
